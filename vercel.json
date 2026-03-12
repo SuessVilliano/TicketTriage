@@ -1,0 +1,14 @@
+{
+  "builds": [
+    { "src": "api/triage.py", "use": "@vercel/python" },
+    { "src": "api/index.py", "use": "@vercel/python" }
+  ],
+  "routes": [
+    { "src": "/api/triage", "dest": "/api/triage.py" },
+    { "src": "/(.*)", "dest": "/api/index.py" }
+  ],
+  "crons": [
+    { "path": "/api/triage", "schedule": "0 13 * * *" },
+    { "path": "/api/triage", "schedule": "0 1 * * *" }
+  ]
+}
